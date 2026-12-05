@@ -1,0 +1,16 @@
+# Install: copy to /etc/systemd/system/techyarjun-api.service
+# Then: sudo systemctl daemon-reload && sudo systemctl enable --now techyarjun-api
+[Unit]
+Description=techyarjun FastAPI backend
+After=network.target postgresql.service
+
+[Service]
+User=arjunk
+Group=arjunk
+WorkingDirectory=/var/www/techyarjun/backend
+EnvironmentFile=/var/www/techyarjun/backend/.env
+ExecStart=/var/www/techyarjun/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
