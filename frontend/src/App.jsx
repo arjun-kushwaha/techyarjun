@@ -1,23 +1,23 @@
-import { useEffect, useState } from "react";
-
-// Uses a relative path so the same code works in development (Vite proxy)
-// and in production (nginx forwards /api to FastAPI).
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "/api";
+import Navbar from "./components/Navbar.jsx";
+import Hero from "./components/Hero.jsx";
+import About from "./components/About.jsx";
+import Skills from "./components/Skills.jsx";
+import Projects from "./components/Projects.jsx";
+import Experience from "./components/Experience.jsx";
+import Contact from "./components/Contact.jsx";
 
 export default function App() {
-  const [status, setStatus] = useState("checking...");
-
-  useEffect(() => {
-    fetch(`${API_BASE}/health`)
-      .then((res) => res.json())
-      .then((data) => setStatus(data.status))
-      .catch(() => setStatus("API unreachable"));
-  }, []);
-
   return (
-    <main>
-      <h1>techyarjun</h1>
-      <p>API status: {status}</p>
-    </main>
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
+        <Experience />
+        <Contact />
+      </main>
+    </>
   );
 }
