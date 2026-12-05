@@ -41,7 +41,7 @@ See `deploy/`:
 - `nginx-techyarjun.conf`: nginx site for the domain
 - `techyarjun-api.service`: systemd service for the backend
 
-Build the frontend with `npm run build`, then copy the contents of `frontend/dist` to `/var/www/techyarjun/frontend` on the server.
+On the server, the project lives in `/var/www/techyarjun`. Update it with `git pull`, then rebuild the frontend with `npm ci && npm run build` in `frontend/`. nginx serves `frontend/dist`, so no copy step is needed.
 
 ## Secrets
 
